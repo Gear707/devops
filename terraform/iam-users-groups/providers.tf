@@ -10,7 +10,5 @@ terraform {
 }
 
 provider "aws" {
-  region     = "ap-southeast-1"
-  access_key = "12345678901234567890"
-  secret_key = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  region = "ap-southeast-1"
 }
