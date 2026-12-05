@@ -103,7 +103,8 @@ resource "aws_autoscaling_group" "app" {
     }
   }
 
-  depends_on = [aws_lb_listener.https]
+  # depends_on = [aws_lb_listener.https]
+  depends_on = [aws_lb_listener.http]
 }
 
 resource "aws_autoscaling_policy" "scale_out" {

@@ -1,5 +1,6 @@
 output "app_url" {
-  value = "https://${var.env}-app.cloudacad.help"
+  # value = "https://${var.env}-app.cloudacad.help"
+  value = "http://${aws_lb.app.dns_name}"
 }
 
 output "alb_dns_name" {

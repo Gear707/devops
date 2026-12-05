@@ -12,7 +12,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public-subnet-A" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.0.0/24"
-  availability_zone = "ap-southeast-1a"
+  availability_zone = "ap-southeast-2a"
 
   tags = merge(local.common_tags, {
     Name = "${var.env}-public-subnet-A"
@@ -22,7 +22,7 @@ resource "aws_subnet" "public-subnet-A" {
 resource "aws_subnet" "public-subnet-B" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.1.0/24"
-  availability_zone = "ap-southeast-1b"
+  availability_zone = "ap-southeast-2b"
 
   tags = merge(local.common_tags, {
     Name = "${var.env}-public-subnet-B"
@@ -32,7 +32,7 @@ resource "aws_subnet" "public-subnet-B" {
 resource "aws_subnet" "private-subnet-A" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.2.0/24"
-  availability_zone = "ap-southeast-1a"
+  availability_zone = "ap-southeast-2a"
 
   tags = merge(local.common_tags, {
     Name = "${var.env}-private-subnet-A"
@@ -42,7 +42,7 @@ resource "aws_subnet" "private-subnet-A" {
 resource "aws_subnet" "private-subnet-B" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.3.0/24"
-  availability_zone = "ap-southeast-1b"
+  availability_zone = "ap-southeast-2b"
 
   tags = merge(local.common_tags, {
     Name = "${var.env}-private-subnet-B"
