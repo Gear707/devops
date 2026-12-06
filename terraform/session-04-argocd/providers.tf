@@ -23,7 +23,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-southeast-1"
+  region = "ap-southeast-2"
 }
 
 # The EKS cluster deployed by session-03-eks already exists at this point,
