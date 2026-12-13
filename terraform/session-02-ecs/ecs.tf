@@ -158,7 +158,9 @@ resource "aws_ecs_service" "frontend" {
     rollback = true
   }
 
-  depends_on = [aws_lb_listener.https]
+  # depends_on = [aws_lb_listener.https]
+
+  depends_on = [aws_lb_listener.http]
 
   tags = local.common_tags
 }
