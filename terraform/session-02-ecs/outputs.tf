@@ -1,13 +1,9 @@
 output "frontend_url" {
-  # value = "https://${var.env}-app.cloudacad.help"
-
-  value = "http://${aws_lb.app.dns_name}"
+  value = "https://${var.env}-app.cloudacad.help"
 }
 
 output "backend_url" {
-  # value = "https://${var.env}-api.cloudacad.help"
-
-  value = "http://${aws_lb.app.dns_name}"
+  value = "https://${var.env}-api.cloudacad.help"
 }
 
 output "ecr_frontend_repo" {
