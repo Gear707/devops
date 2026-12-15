@@ -13,8 +13,8 @@ resource "aws_vpc" "main" {
 # Public subnets: ALB and NAT Gateway live here
 resource "aws_subnet" "public" {
   for_each = {
-    a = { cidr = "10.2.0.0/24", az = "ap-southeast-1a" }
-    b = { cidr = "10.2.1.0/24", az = "ap-southeast-1b" }
+    a = { cidr = "10.2.0.0/24", az = "ap-southeast-2a" }
+    b = { cidr = "10.2.1.0/24", az = "ap-southeast-2b" }
   }
 
   vpc_id                  = aws_vpc.main.id
@@ -33,8 +33,8 @@ resource "aws_subnet" "public" {
 # Private subnets: EKS nodes live here
 resource "aws_subnet" "private" {
   for_each = {
-    a = { cidr = "10.2.2.0/24", az = "ap-southeast-1a" }
-    b = { cidr = "10.2.3.0/24", az = "ap-southeast-1b" }
+    a = { cidr = "10.2.2.0/24", az = "ap-southeast-2a" }
+    b = { cidr = "10.2.3.0/24", az = "ap-southeast-2b" }
   }
 
   vpc_id            = aws_vpc.main.id
