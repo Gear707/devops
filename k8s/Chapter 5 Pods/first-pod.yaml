@@ -2,8 +2,68 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: webapp
-  namespace: dev
+  labels:
+    team: cloudops
+    project: demo-pj
 spec:
   containers:
-    - name: webapp
+    - name: frontend
       image: richardchesterwood/k8s-fleetman-webapp-angular:release0-arm64
+      ports: 
+       - containerPort: 80
+      env:
+        - name: DBUSERNAME
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DBUSERNAME
+        - name: DBPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DBPASSWORD
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_ENV
+        - name: APP_DEBUG
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_DEBUG 
+      resources:
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+  # using secret and configmap
+  volumes:
+    - name: app-config
+      configMap:
+        name: app-config
+    - name: app-secret
+      secret:
+        secretName: app-secret
+
+---
+# Secret and ConfigMap definitions
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+type: Opaque
+stringData:
+  DBUSERNAME: admin
+  DBPASSWORD: admin
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_ENV : development
+  APP_DEBUG: "true"
