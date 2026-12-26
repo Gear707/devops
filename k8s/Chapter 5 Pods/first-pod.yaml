@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: webapp
+<<<<<<< HEAD
 spec:
   containers:
     - name: frontend
@@ -13,6 +14,15 @@ spec:
           value: admin
         - name: DBPASSWORD
           value: admin
+=======
+  namespace: be
+spec:
+  containers:
+    - name: frontend
+      image: richardchesterwood/k8s-fleetman-webapp-angular:release0
+      ports:
+        - containerPort: 80
+>>>>>>> upstream/main
       resources:
         limits:
           memory: "128Mi"
